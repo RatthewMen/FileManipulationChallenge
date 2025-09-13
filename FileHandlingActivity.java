@@ -1,6 +1,7 @@
 import java.io.File;
 import java.io.FileWriter;
 import java.util.Random;
+import java.io.FileReader;
 
 public class FileHandlingActivity {
 
@@ -45,6 +46,20 @@ public class FileHandlingActivity {
         
         // d. Read and display file contents
         
+        for (String fileName : txtFiles) {
+            File file = new File(directory, fileName);
+            System.out.print(fileName + ": ");
+            try (FileReader reader = new FileReader(file)) {
+                int ch;
+                while ((ch = reader.read()) != -1) { // read character by character
+                    System.out.print((char) ch);
+                }
+            } catch (Exception e) {
+                System.out.println("Error with reading: " + fileName);
+            }
+            System.out.println("");
+        }
+
         // e. Create backup directory
         
         // f. Copy contents to backup file
