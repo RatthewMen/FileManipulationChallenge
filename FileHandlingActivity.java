@@ -61,6 +61,12 @@ public class FileHandlingActivity {
         }
 
         // e. Create backup directory
+
+        String subdirectoryName = "Backup";
+        File subdirectory = new File(subdirectoryName);
+        if (!subdirectory.exists()){
+            subdirectory.mkdir();
+        }
         
         // f. Copy contents to backup file
         
