@@ -70,6 +70,43 @@ public class FileHandlingActivity {
         
         // f. Copy contents to backup file
         
+        // f.1 makes the backup file
+        String subdirectoryBackUpFile = "backup";
+        File backUpFile = new File(subdirectory, subdirectoryBackUpFile);
+        try {
+            if (!backUpFile.exists()){
+               backUpFile.createNewFile();
+            }
+        } catch (Exception e) {
+            System.out.println("Error creating: " + backUpFile);
+        }
+        
+        // f.2 reads all the files into one string
+        StringBuilder sbBackup = new StringBuilder();
+        for (String fileName : txtFiles) {
+            File file1 = new File(directory, fileName);
+            System.out.print(fileName + ": ");
+            try (FileReader reader = new FileReader(file1)) {
+                int ch;
+                while ((ch = reader.read()) != -1) { // read character by character
+                    sbBackup.append((char) ch);
+                }
+            } catch (Exception e) {
+                System.out.println("Error with reading: " + fileName);
+            }
+            sbBackup.append("\n");
+        }
+        
+        //f.3 writes into the backup file with the string
+        try (FileWriter writer = new FileWriter(backUpFile)) {
+            writer.write(sbBackup.toString());
+        } catch (Exception e){
+            System.out.println("Error with writing to: " + subdirectoryBackUpFile);
+        }
+
+        
+
+        
         // g. List all files in both directories
     }
 
