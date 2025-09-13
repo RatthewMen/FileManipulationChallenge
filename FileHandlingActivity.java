@@ -12,6 +12,19 @@ public class FileHandlingActivity {
         }
         
         // b. Create three text files
+
+        String[] txtFiles = {"notes.txt", "data.txt", "log.txt"};
+        for (String fileName : txtFiles) {
+            File file = new File(directory, fileName);
+            try {
+                if (!file.exists()){
+                    file.createNewFile();
+                }
+            } catch (Exception e) {
+                System.out.println("Error creating: " + file);
+            }
+        }
+        
         
         // c. Write messages to files
         
@@ -24,3 +37,4 @@ public class FileHandlingActivity {
         // g. List all files in both directories
     }
 }
+
