@@ -1,7 +1,6 @@
 import java.io.File;
-import java.io.FileWriter;
-import java.util.Random;
 import java.io.FileReader;
+import java.io.FileWriter;
 
 public class FileHandlingActivity {
 
@@ -104,10 +103,29 @@ public class FileHandlingActivity {
             System.out.println("Error with writing to: " + subdirectoryBackUpFile);
         }
 
+        // g. List all files in both directories
         
 
-        
-        // g. List all files in both directories
+        try {
+            File[] subdirFiles = subdirectory.listFiles();
+            File[] dirFiles = directory.listFiles();
+
+            System.out.println("\nThe JavaFileSystem files are named: ");
+            for (int i = 0; i < dirFiles.length; i++) {
+                System.out.println(dirFiles[i].getName());
+            }
+
+             System.out.println("The Backup files are named: ");
+            for (int i = 0; i < subdirFiles.length; i++) {
+                System.out.println(subdirFiles[i].getName());
+            }
+
+        } catch (Exception e){
+            System.out.println("ammongus");
+        }
+        //File.list();
+
+
     }
 
     private static String generateRandomString(int length) {
